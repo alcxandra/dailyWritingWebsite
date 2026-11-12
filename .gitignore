@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# SQLite database
+stories.db
+stories.db-journal
+stories.db-wal
+stories.db-shm
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+Thumbs.db
