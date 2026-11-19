@@ -1,0 +1,76 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>community stories</title>
+    <link rel="stylesheet" href="comStories.css" />
+    <script src="comStories.js" defer></script>
+  </head>
+
+  <body>
+    <main class="community-container">
+      <header class="page-header">
+        <h1>stories and comments</h1>
+      </header>
+      <section class="submit-section">
+        <h2>share</h2>
+
+        <form id="story-write">
+          <label for="story-input">your story</label>
+
+          <textarea
+            id="story-input"
+            placeholder="add ur story here"
+            required
+          ></textarea>
+
+          <button type="submit" id="submit-story">submit</button>
+        </form>
+      </section>
+
+      <section class="stories-section">
+        >
+        <div class="story-section">
+          <h2>stories</h2>
+          <p id="story-counter">counter</p>
+          <div id="story-display">
+            <p>display</p>
+          </div>
+
+          <div class="story-navigation">
+            <button id="previous-story" type="button">
+              <p><</p>
+            </button>
+
+            <button id="next-story" type="button">
+              <p>></p>
+            </button>
+          </div>
+        </div>
+
+        <div class="comments-section">
+          <h2>Comments</h2>
+
+          <div id="comments-display">
+            <p>Comments will appear here.</p>
+          </div>
+
+          <form id="comment-form">
+            <label for="comment-input">Leave a comment</label>
+
+            <textarea
+              id="comment-input"
+              placeholder="Write your comment..."
+              required
+            ></textarea>
+
+            <button type="submit" id="submit-comment">Post comment</button>
+          </form>
+        </div>
+      </section>
+      <a class="button" href="/">Back to Home</a>
+    </main>
+  </body>
+</html>

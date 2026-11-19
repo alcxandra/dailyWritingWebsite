@@ -36,6 +36,19 @@ function get(sql, params = []) {
   });
 }
 
+//new
+function all(sql, params = []) {
+  return new Promise((resolve, reject) => {
+    db.all(sql, params, (error, rows) => {
+      if (error) {
+        reject(error);
+      } else {
+        resolve(rows);
+      }
+    });
+  });
+}
+
 let words = [];
 let dailyWords = [];
 
@@ -108,6 +121,25 @@ async function createTables() {
       words TEXT
     )
   `);
+
+  //new
+  await run(`
+    CREATE TABLE IF NOT EXISTS community_stories (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      text TEXT NOT NULL,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+`);
+
+  await run(`
+    CREATE TABLE IF NOT EXISTS story_comments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      story_id INTEGER NOT NULL,
+      text TEXT NOT NULL,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (story_id) REFERENCES community_stories(id)
+    )
+  `);
 }
 
 async function startServer() {
@@ -134,9 +166,119 @@ async function startServer() {
       }
     }, 60 * 1000);
 
+    //pragma keys used to link stories and comments
     app.use(express.json());
+    await run("PRAGMA foreign_keys = ON");
     app.use(express.static("public"));
 
+    //browser requesting stories
+    app.get("/api/community/stories", async (req, res) => {
+      try {
+        //get story by newest first
+        const stories = await all(
+          "SELECT * FROM community_stories ORDER BY id DESC",
+        );
+
+        //send story to browser
+        res.json(stories);
+      } catch (error) {
+        console.error(error);
+        res.status(500).json({
+          error: "Could not load stories",
+        });
+      }
+    });
+
+    //new story uploaded
+    app.post("/api/community/stories", async (req, res) => {
+      try {
+        //recieve from browser and trim
+        const text = req.body.text?.trim();
+
+        //check if empty
+        if (!text) {
+          return res.status(400).json({
+            error: "no story",
+          });
+        }
+
+        //save story as new database row
+        const result = await run(
+          "INSERT INTO community_stories (text) VALUES (?)",
+          [text],
+        );
+
+        //retrieve new saved story
+        const story = await get(
+          "SELECT * FROM community_stories WHERE id = ?",
+          [result.lastID],
+        );
+
+        //send back to browser
+        res.json(story);
+      } catch (error) {
+        console.error(error);
+        res.status(500).json({
+          error: "couldnt save story",
+        });
+      }
+    });
+
+    //browser requesting comments
+    app.get("/api/community/stories/:storyId/comments", async (req, res) => {
+      try {
+        //get story ID from URL
+        const storyId = Number(req.params.storyId);
+
+        //find comments linked to THIS story
+        const comments = await all(
+          `SELECT * FROM story_comments
+       WHERE story_id = ?
+       ORDER BY id ASC`,
+          [storyId],
+        );
+
+        //send to browser
+        res.json(comments);
+      } catch (error) {
+        console.error(error);
+        res.status(500).json({
+          error: "couldnt load comments",
+        });
+      }
+    });
+
+    //save comment from browser
+    app.post("/api/community/stories/:storyId/comments", async (req, res) => {
+      try {
+        //get story ID and comment text
+        const storyId = Number(req.params.storyId);
+        const text = req.body.text?.trim();
+
+        //save comment and link it to THE story
+        const result = await run(
+          `INSERT INTO story_comments (story_id, text)
+       VALUES (?, ?)`,
+          [storyId, text],
+        );
+
+        //retrieve new comment
+        const comment = await get("SELECT * FROM story_comments WHERE id = ?", [
+          result.lastID,
+        ]);
+
+        //send back to browser
+        res.json(comment);
+      } catch (error) {
+        console.error(error);
+        res.status(500).json({
+          error: "Could not save comment",
+        });
+      }
+    });
+
+    // !!!!!!!! ROUTE COMPONENET
+    //!!!!!!!!!!!!!!!!! SERVER COMPONENTS
     //browser requesting daily words
     app.get("/api/daily-words", (req, res) => {
       res.json({ words: dailyWords });
@@ -168,6 +310,8 @@ async function startServer() {
         }
 
         //find current progress from db
+        //* = all
+
         const current = await get("SELECT * FROM progress WHERE id = 1");
 
         //check which one is next_display,
