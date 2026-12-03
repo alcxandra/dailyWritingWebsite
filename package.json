@@ -1,7 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node index.js",
+    "build": "bash bin/prepare-amplify.sh"
   },
   "dependencies": {
     "express": "^5.1.0",
