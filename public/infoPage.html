@@ -6,38 +6,44 @@
     <link rel="stylesheet" href="infoPage.css" />
   </head>
 
-<body>
-
+  <body>
     <header>
-        <h1>information page</h1>
-        <p>useful info for aspiring authors</p>
+      <h1>information page</h1>
     </header>
 
     <main class="info-container">
+      <div class="info-box">
+        <h2>Anthology open oalls</h2>
+        <p>anthology call the avon brook hotel</p>
+      </div>
 
-        <div class="info-box">
-            <h2>open call anthologies</h2>
-            <p>anthology call the avon brook hotel</p>
-        </div>
+      <div class="info-box">
+        <h2>competitions</h2>
+        <p>pengiun competition due date</p>
+      </div>
 
-        <div class="info-box">
-            <h2>competitions</h2>
-            <p>pengiun competition due date </p>
-        </div>
+      <div class="info-box">
+        <h2>publisher information</h2>
+        <p>publisher@gmail.com</p>
+      </div>
 
-        <div class="info-box">
-            <h2>publisher information</h2>
-            <p>publisher@gmail.com</p>
-        </div>
-
-        <div class="info-box">
-            <h2>question page</h2>
-            <p>send question for community to answer</p>
-        </div>
-
+      <div class="info-box">
+        <h2>question page</h2>
+        <p>send question for community to answer</p>
+      </div>
     </main>
 
-    <a href="/" class="back-button">Back to Home</a>
+    <a class="button back-home" href="/">Back to Home</a>
+    <script>
+      const buttons = document.querySelectorAll(".back-home");
 
-</body>
+      const tiltClasses = ["tilt-left"];
+
+      buttons.forEach((button, index) => {
+        button.addEventListener("mouseenter", () => {
+          button.classList.add(tiltClasses[index]);
+        });
+      });
+    </script>
+  </body>
 </html>

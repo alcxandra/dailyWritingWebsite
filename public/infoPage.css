@@ -1,48 +1,114 @@
-
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+  margin: 0;
+  min-height: 100vh;
+  background-color: #e0d5bf;
+  color: #292727;
 }
 
 header {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 25px;
+  width: 85%;
+  max-width: 700px;
+  height: 100px;
+  margin: 40px auto;
+  padding: 5px;
+  box-sizing: border-box;
+
+  background-color: #e9a9a0;
+  color: #292727;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  font-family: Georgia, serif;
+  border: 3px solid #292727;
+  box-shadow: 8px 8px 0 #292727;
+  transform: rotate(1deg);
+}
+
+header h1 {
+  font-size: 34px;
 }
 
 .info-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    padding: 30px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  width: 85%;
+  max-width: 1100px;
+  margin: 50px auto;
 }
+
 .info-box {
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
-    min-height: 180px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  min-height: 180px;
+  box-sizing: border-box;
+
+  border: 3px solid #292727;
+  box-shadow: 6px 6px 0 #292727;
+
+  font-family: Georgia, serif;
+}
+
+.info-box:nth-child(1) {
+  background-color: #f2c96d;
+  transform: rotate(-1deg);
+}
+
+.info-box:nth-child(2) {
+  background-color: #a9c6b0;
+  transform: rotate(1deg);
+}
+
+.info-box:nth-child(3) {
+  background-color: #c7b1d5;
+  transform: rotate(1deg);
+}
+
+.info-box:nth-child(4) {
+  background-color: #e9a9a0;
+  transform: rotate(-1deg);
 }
 
 .info-box h2 {
-    color: #333;
+  color: #65536e;
+  font-family: Georgia, serif;
 }
 
 .info-box p {
-    color: #555;
-    line-height: 1.6;
+  color: #292727;
+  line-height: 1.7;
 }
 
-.back-button {
-    display: block;
-    width: fit-content;
-    margin: 20px auto;
-    padding: 12px 20px;
-    background-color: #333;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
+.button {
+  display: block;
+  width: fit-content;
+  margin: 25px auto;
+  padding: 12px 22px;
+
+  background-color: #e9a9a0;
+  color: #292727;
+
+  border: 3px solid #292727;
+  box-shadow: 5px 5px 0 #292727;
+
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
+.button:hover {
+  transform: translateY(-4px);
+}
+
+.tilt-left {
+  transform: rotate(-3deg);
+}
+
+.tilt-right {
+  transform: rotate(3deg);
+}

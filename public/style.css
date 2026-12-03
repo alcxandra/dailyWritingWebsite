@@ -1,9 +1,8 @@
 body {
   margin: 0;
-  min-height: 100vh;
   background-color: #e0d5bf;
   color: #292727;
-  font-family: "Trebuchet MS", sans-serif;
+  font-family: Georgia, serif;
 }
 
 .banner {
@@ -33,11 +32,13 @@ body {
 }
 
 .content {
-  width: 100%;
   max-width: 1200px;
   margin: 60px auto;
-  padding: 20px;
+  gap: 10px;
   box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
 }
 
 .welcome-text {
@@ -54,12 +55,10 @@ body {
 
 .button {
   display: flex;
+  justify-content: center;
   flex-direction: row;
   flex-wrap: nowrap;
-  justify-content: center;
   align-items: center;
-  gap: 30px;
-  width: 100%;
 
   text-align: center;
   text-decoration: none;
@@ -73,39 +72,53 @@ body {
   box-shadow: 6px 6px 0 #292727;
 
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 1s ease,
+    box-shadow 0.3s ease;
 }
+
+/* button colours */
 
 .button:nth-of-type(1) {
   background-color: #f2c96d;
-  transform: rotate(-3deg);
+  transform: rotate(1deg);
 }
 
 .button:nth-of-type(2) {
   background-color: #a9c6b0;
-  transform: rotate(2deg);
+  transform: rotate(-2deg);
 }
 
 .button:nth-of-type(3) {
   background-color: #c7b1d5;
-  transform: rotate(-2deg);
+  transform: rotate(2deg);
 }
 
 .button:nth-of-type(4) {
   background-color: #e9a9a0;
-  transform: rotate(3deg);
+  transform: rotate(-1deg);
 }
 
-.button:hover {
-  transform: translateY(-8px) rotate(0deg);
-  box-shadow: 10px 12px 0 #292727;
+/* button after tilt */
+
+.button.tilt-one {
+  transform: rotate(-3deg);
+}
+
+.button.tilt-two {
+  transform: rotate(2deg);
+}
+
+.button.tilt-three {
+  transform: rotate(-2deg);
+}
+
+.button.tilt-four {
+  transform: rotate(3deg);
 }
 
 .blink-hard {
   animation: blinker 1s step-end infinite;
 }
-
 @keyframes blinker {
   50% {
     opacity: 0;

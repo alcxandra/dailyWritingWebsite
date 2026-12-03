@@ -4,40 +4,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>community stories</title>
+    <title>Community Stories</title>
     <link rel="stylesheet" href="comStories.css" />
     <script src="comStories.js" defer></script>
   </head>
 
   <body>
     <main class="community-container">
-      <header class="page-header">
-        <h1>stories and comments</h1>
+      <header class="header">
+        <h1>Have a story to share?</h1>
       </header>
       <section class="submit-section">
-        <h2>share</h2>
+        <h2>Share!</h2>
 
         <form id="story-write">
-          <label for="story-input">your story</label>
+          <label for="story-input">Every story is worth the words.</label>
 
           <textarea
             id="story-input"
-            placeholder="add ur story here"
+            placeholder="What words will you use today?"
             required
           ></textarea>
 
-          <button type="submit" id="submit-story">submit</button>
+          <button type="submit" id="submit-story">Submit</button>
         </form>
       </section>
 
       <section class="stories-section">
-        >
         <div class="story-section">
-          <h2>stories</h2>
+          <h2>Shared Stories</h2>
           <p id="story-counter">counter</p>
-          <div id="story-display">
-            <p>display</p>
-          </div>
+          <div id="story-display"></div>
 
           <div class="story-navigation">
             <button id="previous-story" type="button">
@@ -53,9 +50,7 @@
         <div class="comments-section">
           <h2>Comments</h2>
 
-          <div id="comments-display">
-            <p>Comments will appear here.</p>
-          </div>
+          <div id="comments-display"></div>
 
           <form id="comment-form">
             <label for="comment-input">Leave a comment</label>
@@ -70,7 +65,19 @@
           </form>
         </div>
       </section>
-      <a class="button" href="/">Back to Home</a>
+
+      <a class="button back-home" href="/">Back to Home</a>
+      <script>
+        const buttons = document.querySelectorAll(".back-home");
+
+        const tiltClasses = ["tilt-left"];
+
+        buttons.forEach((button, index) => {
+          button.addEventListener("mouseenter", () => {
+            button.classList.add(tiltClasses[index]);
+          });
+        });
+      </script>
     </main>
   </body>
 </html>
