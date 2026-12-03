@@ -126,8 +126,7 @@ async function createTables() {
   await run(`
     CREATE TABLE IF NOT EXISTS community_stories (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      text TEXT NOT NULL,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+      text TEXT NOT NULL
     )
 `);
 
@@ -136,7 +135,6 @@ async function createTables() {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       story_id INTEGER NOT NULL,
       text TEXT NOT NULL,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (story_id) REFERENCES community_stories(id)
     )
   `);
