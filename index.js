@@ -169,6 +169,12 @@ async function startServer() {
     await run("PRAGMA foreign_keys = ON");
     app.use(express.static("public"));
 
+    app.get("/", (req, res) => {
+      res.sendFile("index.html", {
+        root: "public",
+      });
+    });
+
     //browser requesting stories
     app.get("/api/community/stories", async (req, res) => {
       try {
