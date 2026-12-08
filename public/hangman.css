@@ -1,0 +1,246 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #e0d5bf;
+  color: #292727;
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+/* main title */
+header {
+  width: 85%;
+  max-width: 700px;
+  min-height: 100px;
+  margin: 40px auto;
+  padding: 15px;
+  box-sizing: border-box;
+  background-color: #e9a9a0;
+  border: 3px solid #292727;
+  box-shadow: 8px 8px 0 #292727;
+  transform: rotate(1deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+}
+/* game box */
+.game-container {
+  width: 85%;
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 25px;
+  box-sizing: border-box;
+  background-color: #fffdf8;
+  border: 3px solid #292727;
+  box-shadow: 6px 6px 0 #292727;
+  text-align: center;
+}
+
+/* hangman word that appears */
+#word-display {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 35px 0;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* guess left text */
+#guesses-left {
+  font-weight: bold;
+  margin: 25px 0;
+}
+/* alphabet letters */
+#letter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+#letter-buttons button {
+  width: 42px;
+  height: 42px;
+  background-color: #c7b1d5;
+  border: 2px solid #292727;
+  box-shadow: 3px 3px 0 #292727;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#game-message {
+  min-height: 30px;
+  margin: 25px 0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/*hangman drawing*/
+#hangman {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto;
+  height: 220px;
+}
+
+/* stand structure */
+.stand {
+  position: relative;
+  width: 200px;
+  height: 220px;
+}
+
+.base {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  width: 160px;
+  height: 5px;
+  background: #292727;
+}
+
+.pole {
+  position: absolute;
+  bottom: 0;
+  left: 55px;
+  width: 5px;
+  height: 210px;
+  background: #292727;
+}
+
+.top {
+  position: absolute;
+  top: 10px;
+  left: 55px;
+  width: 100px;
+  height: 5px;
+  background: #292727;
+}
+
+.rope {
+  position: absolute;
+  top: 10px;
+  left: 150px;
+  width: 5px;
+  height: 30px;
+  background: #292727;
+}
+
+/* stickman */
+.head,
+.body,
+.left-arm,
+.right-arm,
+.left-leg,
+.right-leg {
+  position: absolute;
+  display: none;
+  background: #292727;
+}
+
+/* head */
+.head {
+  top: 38px;
+  left: 132px;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #292727;
+  border-radius: 50%;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* body */
+.body {
+  top: 78px;
+  left: 150px;
+  width: 4px;
+  height: 60px;
+}
+
+/* arms */
+.left-arm {
+  top: 90px;
+  left: 120px;
+  width: 35px;
+  height: 4px;
+  transform: rotate(-35deg);
+}
+
+.right-arm {
+  top: 90px;
+  left: 150px;
+  width: 35px;
+  height: 4px;
+  transform: rotate(35deg);
+}
+
+/* legs */
+.left-leg {
+  top: 145px;
+  left: 120px;
+  width: 38px;
+  height: 4px;
+  transform: rotate(-45deg);
+}
+
+.right-leg {
+  top: 145px;
+  left: 145px;
+  width: 38px;
+  height: 4px;
+  transform: rotate(45deg);
+}
+
+/*guessed letters*/
+#letter-buttons button.correct {
+  background-color: #a9c6b0;
+}
+
+#letter-buttons button.incorrect {
+  background-color: #e9a9a0;
+}
+
+#letter-buttons button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* back button and new game button */
+.button {
+  display: block;
+  width: fit-content;
+  margin: 25px auto;
+  padding: 12px 22px;
+  background-color: #e9a9a0;
+  color: #292727;
+  border: 3px solid #292727;
+  box-shadow: 5px 5px 0 #292727;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+}
+
+#new-game {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 25px;
+  background-color: #a9c6b0;
+  color: #292727;
+  border: 3px solid #292727;
+  box-shadow: 5px 5px 0 #292727;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}

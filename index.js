@@ -122,7 +122,8 @@ async function createTables() {
     )
   `);
 
-  //new
+  //community words table and comments
+  //id
   await run(`
     CREATE TABLE IF NOT EXISTS community_stories (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -138,6 +139,24 @@ async function createTables() {
       FOREIGN KEY (story_id) REFERENCES community_stories(id)
     )
   `);
+}
+
+async function getRandomHangmanWord() {
+  //read words from csv file
+  const csv = await readFile("./public/data/csvWords.csv", "utf8");
+
+  //split into separate words and remove empty lines
+  //only use words 5 or more letters longer
+  const words = csv
+    .split(/\r?\n/)
+    .map((word) => word.trim())
+    .filter((word) => word.length >= 5);
+
+  //choose a random word
+  const randomIndex = Math.floor(Math.random() * words.length);
+  const randomWord = words[randomIndex];
+
+  return randomWord;
 }
 
 async function startServer() {
@@ -190,6 +209,17 @@ async function startServer() {
         res.status(500).json({
           error: "Could not load stories",
         });
+      }
+    });
+
+    app.get("/api/random-hangman", async (req, res) => {
+      try {
+        const word = await getRandomHangmanWord();
+
+        res.json({ word: word });
+      } catch (error) {
+        console.error("couldnt get random hangman word", error);
+        res.status(500).json({ error: "couldnt get random word" });
       }
     });
 
@@ -281,8 +311,6 @@ async function startServer() {
       }
     });
 
-    // !!!!!!!! ROUTE COMPONENET
-    //!!!!!!!!!!!!!!!!! SERVER COMPONENTS
     //browser requesting daily words
     app.get("/api/daily-words", (req, res) => {
       res.json({ words: dailyWords });

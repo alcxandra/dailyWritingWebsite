@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -11,12 +10,13 @@
 
   <body>
     <main class="community-container">
+      <!-- banner -->
       <header class="header">
         <h1>Have a story to share?</h1>
       </header>
       <section class="submit-section">
         <h2>Share!</h2>
-
+        <!-- story input -->
         <form id="story-write">
           <label for="story-input">Every story is worth the words.</label>
 
@@ -29,7 +29,7 @@
           <button type="submit" id="submit-story">Submit</button>
         </form>
       </section>
-
+      <!-- story display -->
       <section class="stories-section">
         <div class="story-section">
           <h2>Shared Stories</h2>
@@ -37,16 +37,13 @@
           <div id="story-display"></div>
 
           <div class="story-navigation">
-            <button id="previous-story" type="button">
-              <p><</p>
-            </button>
+            <button id="previous-story" type="button">&larr;</button>
 
-            <button id="next-story" type="button">
-              <p>></p>
-            </button>
+            <button id="next-story" type="button">&rarr;</button>
           </div>
         </div>
 
+        <!-- comments -->
         <div class="comments-section">
           <h2>Comments</h2>
 

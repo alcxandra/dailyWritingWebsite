@@ -1,3 +1,4 @@
+/* home page css */
 body {
   margin: 0;
   background-color: #e0d5bf;
@@ -34,7 +35,7 @@ body {
 .content {
   max-width: 1200px;
   margin: 60px auto;
-  gap: 10px;
+  gap: 30px;
   box-sizing: border-box;
 
   display: flex;
@@ -75,7 +76,6 @@ body {
     transform 1s ease,
     box-shadow 0.3s ease;
 }
-
 /* button colours */
 
 .button:nth-of-type(1) {
@@ -116,6 +116,36 @@ body {
   transform: rotate(3deg);
 }
 
+/* pencil tip and rubber */
+.button {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 89%,
+    #d6b58d 89%,
+    #d6b58d 96%,
+    #292727 96%,
+    #292727 100%
+  );
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  width: 13px;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #cc7777 0%,
+    #cc7777 55%,
+    #b7a9a0 55%,
+    #b7a9a0 100%
+  );
+}
 .blink-hard {
   animation: blinker 1s step-end infinite;
 }

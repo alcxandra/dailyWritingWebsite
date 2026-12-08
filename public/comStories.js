@@ -17,6 +17,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadStories();
 });
 
+//enter program
+storyInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    storyWrite.requestSubmit();
+  }
+});
+
+commentInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    commentForm.requestSubmit();
+  }
+});
+
 async function loadStories() {
   //ask server for stories
   const response = await fetch("/api/community/stories");
@@ -72,7 +87,8 @@ nextButton.addEventListener("click", () => {
   displayStory();
 });
 
-storyWrite.addEventListener("click", async (event) => {
+storyWrite.addEventListener("submit", async (event) => {
+  event.preventDefault();
   const text = storyInput.value.trim();
 
   //dont submit empty
@@ -115,7 +131,7 @@ async function loadComments(storyId) {
 
     //if no comments -d isplay message
     if (comments.length === 0) {
-      commentsDisplay.textContent = "no comments :(";
+      commentsDisplay.textContent = "No Comments :(";
       return;
     }
 
@@ -130,9 +146,13 @@ async function loadComments(storyId) {
 }
 
 commentForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
   const text = commentInput.value.trim();
+
   //dont submit empty
   if (text === "") return;
+
   //check if there is story
   if (stories.length === 0) return;
 
@@ -149,6 +169,10 @@ commentForm.addEventListener("submit", async (event) => {
 
       body: JSON.stringify({ text: text }),
     });
+
+    if (!response.ok) {
+      throw new Error("Could not submit comment");
+    }
 
     commentInput.value = "";
 

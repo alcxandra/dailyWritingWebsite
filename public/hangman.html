@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hangman!</title>
+    <link rel="stylesheet" href="hangman.css" />
+    <script src="hangman.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Don't hang the man!</h1>
+    </header>
+
+    <main class="game-container">
+      <p>Guess the word.</p>
+
+      <!-- stick man -->
+      <div id="hangman">
+        <div class="stand">
+          <div class="base"></div>
+          <div class="pole"></div>
+          <div class="top"></div>
+          <div class="rope"></div>
+
+          <div class="head"></div>
+          <div class="body"></div>
+          <div class="left-arm"></div>
+          <div class="right-arm"></div>
+          <div class="left-leg"></div>
+          <div class="right-leg"></div>
+        </div>
+      </div>
+
+      <div id="word-display"></div>
+
+      <p id="guesses-left"></p>
+
+      <!-- alphabet -->
+      <div id="letter-buttons"></div>
+
+      <p id="game-message"></p>
+
+      <button id="new-game" type="button" hidden>New Game</button>
+
+      <a class="button back-home" href="/">Back to Home</a>
+    </main>
+  </body>
+</html>

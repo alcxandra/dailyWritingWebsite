@@ -17,9 +17,6 @@ body {
   background-color: #e9a9a0;
   color: #292727;
 
-  justify-content: center;
-  align-items: center;
-
   text-align: center;
   font-family: Georgia, serif;
   font-weight: bold;
@@ -30,11 +27,15 @@ body {
   transform: rotate(1deg);
 }
 
+/* every box */
 .community-container {
+  width: 90%;
   max-width: 1200px;
   margin: 40px auto;
+  box-sizing: border-box;
 }
 
+/* background box */
 .submit-section {
   background-color: #f2c96d;
   border: 3px solid #292727;
@@ -46,6 +47,7 @@ body {
   gap: 10px;
 }
 
+/* box to write stories */
 #story-write {
   display: flex;
   flex-direction: column;
@@ -61,6 +63,7 @@ body {
   font-size: 16px;
 }
 
+/* button */
 #submit-story {
   padding: 12px 25px;
   background-color: #a9c6b0;
@@ -89,10 +92,12 @@ body {
   min-height: 300px;
 }
 
+/* story and comment section next to */
 .story-section,
 .comments-section {
   flex: 1;
   min-width: 0;
+  height: 600px;
   padding: 20px;
 
   border: 3px solid #292727;
@@ -101,6 +106,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  box-sizing: border-box;
 }
 
 .story-section {
@@ -111,13 +118,18 @@ body {
   background-color: #c7b1d5;
 }
 
+/* story and comment displays */
 #story-display {
   flex: 1;
   min-width: 0;
-  min-height: 200px;
+  height: 200px;
   background-color: #fffdf8;
   border: 3px solid #292727;
   padding: 5px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 #comments-display {
@@ -126,8 +138,21 @@ body {
   background-color: #fffdf8;
   border: 3px solid #292727;
   padding: 15px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+#comments-display p {
+  background-color: #f3eee4;
+  border: 2px solid #292727;
+  padding: 12px;
+  margin: 0 0 15px 0;
+  font-family: Georgia, serif;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
+/* arrow buttons */
 .story-navigation {
   display: flex;
   justify-content: space-between;
@@ -156,11 +181,11 @@ body {
   gap: 10px;
 }
 
+/* comment section */
 #comment-input {
   width: 100%;
   box-sizing: border-box;
   resize: vertical;
-  min-height: 10px;
   border: 3px solid #292727;
   border-radius: 0;
   padding: 12px;
@@ -192,6 +217,7 @@ h2 {
   margin-top: 0;
 }
 
+/* return to home */
 .button {
   display: block;
   width: fit-content;
@@ -218,8 +244,4 @@ h2 {
 
 .tilt-left {
   transform: rotate(-3deg);
-}
-
-.tilt-right {
-  transform: rotate(3deg);
 }

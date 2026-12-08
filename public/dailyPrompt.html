@@ -1,7 +1,9 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>random words</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unsaft!</title>
     <link rel="stylesheet" href="dailyPrompt.css" />
     <script src="dailyPrompt.js" defer></script>
   </head>
@@ -9,12 +11,17 @@
   <body>
     <div class="banner">
       <h1>Unsaft!</h1>
-      <p>Come back daily for a new three prompts.</p>
+      <p>Come back daily for three new prompts.</p>
     </div>
-
+    <!-- story input -->
     <div id="random-words"></div>
     <div class="content">
-      <textarea id="story-input" placeholder="write your story!"></textarea>
+      <textarea
+        id="story-input"
+        placeholder="Write your story!"
+        required
+      ></textarea>
+      <!-- displays -->
       <div class="prompt-display" id="display-one"></div>
       <div class="prompt-display" id="display-two"></div>
     </div>
